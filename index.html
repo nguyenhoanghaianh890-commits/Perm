@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Atutech · Access</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { min-height:100%; background:#05010a; color:#fff; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(140,60,255,.25), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(0,220,255,.18), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(160,40,220,.2), transparent 50%),
+      #05010a;
+    padding:16px 12px 40px;
+  }
+  .hero { text-align:center; margin-bottom:16px; }
+  .hero-title {
+    font-size:clamp(26px,7vw,48px); font-weight:900; letter-spacing:1px; line-height:1.05;
+    color:#7ef9ff;
+    text-shadow:0 0 10px rgba(0,240,255,.9),0 0 28px rgba(0,200,255,.6),0 0 60px rgba(0,150,255,.4);
+    text-transform:uppercase; font-family:"Impact","Arial Black",sans-serif;
+  }
+  .hero-sub { margin-top:6px; font-size:11px; letter-spacing:3px; color:#9a8bb8; text-transform:uppercase; font-weight:700; }
+  .card {
+    max-width:520px; margin:0 auto 16px;
+    background:linear-gradient(180deg,rgba(22,14,36,.92),rgba(12,8,22,.96));
+    border:1px solid rgba(170,130,255,.35); border-radius:20px; padding:18px 16px;
+    box-shadow:0 20px 60px rgba(0,0,0,.8),0 0 40px rgba(120,60,220,.15) inset;
+    position:relative;
+  }
+  .card::before {
+    content:""; position:absolute; top:-60px; left:50%; width:220px; height:220px;
+    transform:translateX(-50%); background:radial-gradient(circle,rgba(160,100,255,.25),transparent 70%);
+    pointer-events:none;
+  }
+  .brand-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:8px; }
+  .brand-logo { display:flex; align-items:center; gap:8px; font-weight:900; font-size:13px; color:#e8e0ff; }
+  .brand-logo .sq { width:22px; height:22px; background:#fff; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#000; font-size:11px; font-weight:900; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid rgba(170,130,255,.4); border-radius:16px; font-size:10px; font-weight:800; color:#d1b3ff; background:rgba(30,18,50,.5); }
+  .license-banner { display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:10px; background:linear-gradient(90deg,rgba(80,40,150,.35),rgba(30,80,160,.25)); border:1px solid rgba(170,130,255,.35); margin-bottom:12px; }
+  .license-banner .lb-icon { width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,#a855f7,#4f46e5); display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .license-banner .lb-title { font-size:11px; font-weight:900; }
+  .license-banner .lb-sub { font-size:9px; color:#b9a8e8; }
+  .access-id { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; }
+  .access-id .label { font-size:12px; color:#c9bff0; font-weight:700; }
+  .access-id .id-box { padding:4px 8px; border-radius:6px; background:rgba(0,0,0,.5); border:1px solid rgba(170,130,255,.35); font-family:"SF Mono",Consolas,monospace; font-size:10px; color:#c9bff0; word-break:break-all; }
+  h2.title { font-size:22px; font-weight:900; margin-bottom:6px; }
+  .desc { font-size:12px; line-height:1.55; color:#a99cd0; margin-bottom:12px; }
+  .desc b { color:#d1b3ff; }
+  .key-wrap { display:flex; align-items:center; background:rgba(0,0,0,.55); border:1px solid rgba(170,130,255,.45); border-radius:12px; padding:0 12px; height:48px; margin-bottom:12px; }
+  .key-wrap input { flex:1; background:transparent; border:none; outline:none; color:#fff; font-size:14px; font-weight:600; font-family:inherit; }
+  .key-wrap input::placeholder { color:#6c5f92; }
+  .btn { width:100%; height:48px; border:none; border-radius:12px; background:linear-gradient(135deg,#a855f7 0%,#6366f1 100%); color:#fff; font-size:14px; font-weight:900; cursor:pointer; font-family:inherit; box-shadow:0 10px 24px rgba(120,70,240,.4); }
+  .btn.green { background:linear-gradient(135deg,#16a34a,#22c55e); }
+  .btn.gold { background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#2a1808; }
+  .btn.red { background:linear-gradient(135deg,#dc2626,#ef4444); }
+  .btn.small { height:36px; font-size:11px; border-radius:8px; }
+  .btn.ghost { background:rgba(20,12,34,.7); border:1px solid rgba(170,130,255,.35); color:#d1b3ff; box-shadow:none; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:11px; color:#b9a8e8; font-weight:800; margin-bottom:4px; }
+  .field input,.field select { width:100%; height:42px; padding:0 12px; background:rgba(0,0,0,.55); border:1px solid rgba(170,130,255,.4); border-radius:10px; color:#fff; font-size:13px; font-weight:600; outline:none; font-family:inherit; }
+  .field select option { background:#1a1226; color:#fff; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .divider { height:1px; background:linear-gradient(90deg,transparent,rgba(170,130,255,.35),transparent); margin:14px 0; }
+  .err { min-height:16px; text-align:center; font-size:12px; font-weight:700; margin-top:8px; color:#ff7070; }
+  .err.ok { color:#7dffb8; }
+  .toast { position:fixed; top:16px; left:50%; transform:translateX(-50%) translateY(-100px); padding:12px 20px; border-radius:24px; background:rgba(10,30,20,.96); border:1px solid #22c55e; color:#7dffb8; font-size:12px; font-weight:800; z-index:99999; opacity:0; transition:all .3s; max-width:90%; text-align:center; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+  .toast.err { border-color:#ef4444; color:#ff9494; background:rgba(30,10,10,.96); }
+  .hidden { display:none !important; }
+  #licensePanel { display:none; margin-top:12px; padding:12px; border-radius:12px; background:rgba(10,25,18,.75); border:1px solid rgba(80,255,160,.35); }
+  #licensePanel.show { display:block; }
+  .lp-row { display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px dashed rgba(120,255,180,.15); font-size:11px; gap:8px; }
+  .lp-row:last-child { border-bottom:none; }
+  .lp-label { color:#8fd8b0; font-weight:700; }
+  .lp-val { color:#d9ffe8; font-weight:800; font-family:"SF Mono",Consolas,monospace; text-align:right; word-break:break-all; font-size:10px; }
+  .lp-val.ok { color:#7dffb8; }
+  .lp-val.warn { color:#ffd860; }
+  .lp-val.bad { color:#ff9494; }
+  .key-list { display:flex; flex-direction:column; gap:8px; }
+  .key-item { background:rgba(20,12,34,.85); border:1px solid rgba(170,130,255,.25); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:6px; }
+  .ki-key { font-family:"SF Mono",Consolas,monospace; font-size:12px; font-weight:800; color:#d9ffe8; word-break:break-all; }
+  .ki-meta { font-size:10px; color:#9a8bb8; }
+  .ki-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .ki-btn { padding:5px 9px; border-radius:6px; background:rgba(60,40,90,.7); border:1px solid rgba(170,130,255,.3); color:#d1b3ff; font-size:10px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .ki-btn.copy { color:#7dffb8; border-color:rgba(80,255,160,.4); }
+  .ki-btn.del { color:#ff9494; border-color:rgba(255,100,100,.4); }
+  .empty { text-align:center; padding:16px; color:#6c5f92; font-size:12px; }
+  #store { display:none; }
+  #store.show { display:block; }
+  .store-header { text-align:center; margin-bottom:12px; }
+  .store-header h3 { font-size:19px; font-weight:900; }
+  .store-header p { font-size:11px; color:#9a8bb8; margin-top:4px; }
+  .tabs { display:flex; gap:6px; background:rgba(20,12,34,.7); border:1px solid rgba(170,130,255,.25); padding:4px; border-radius:12px; margin-bottom:12px; }
+  .tab { flex:1; padding:9px; border:none; border-radius:9px; background:transparent; color:#a99cd0; font-weight:800; font-size:11px; cursor:pointer; font-family:inherit; }
+  .tab.active { background:linear-gradient(135deg,#7c3aed,#4f46e5); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (min-width:420px) { .grid { grid-template-columns:repeat(4,1fr); } }
+  .item { background:rgba(20,12,34,.85); border:1px solid rgba(170,130,255,.2); border-radius:12px; padding:8px 6px; text-align:center; cursor:pointer; position:relative; overflow:hidden; }
+  .item img { width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:8px; display:block; margin-bottom:6px; }
+  .item-name { font-size:10px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item-price { font-size:9px; color:#ffd860; font-weight:800; }
+  .item-badge { position:absolute; top:4px; right:4px; padding:1px 5px; font-size:7px; font-weight:900; background:#22c55e; color:#052e12; border-radius:4px; }
+  #noteBox { position:fixed; top:14px; right:14px; max-width:260px; background:rgba(20,12,34,.95); border:1px solid rgba(170,130,255,.5); border-radius:12px; padding:10px 12px; z-index:99998; box-shadow:0 12px 32px rgba(0,0,0,.8); display:none; }
+  #noteBox.show { display:block; }
+  #noteBox .nt-head { display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:900; color:#d1b3ff; margin-bottom:4px; }
+  #noteBox .nt-head button { background:transparent; border:none; color:#ff9494; font-size:11px; font-weight:900; cursor:pointer; padding:0 4px; }
+  #noteBox .nt-body { font-size:12px; color:#fff; line-height:1.45; white-space:pre-wrap; word-break:break-word; max-height:200px; overflow-y:auto; }
+  #chatCard { display:none; }
+  #chatCard.show { display:block; }
+  .chat-box { height:220px; overflow-y:auto; background:rgba(0,0,0,.45); border:1px solid rgba(170,130,255,.3); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+  .chat-msg { font-size:12px; line-height:1.4; padding:6px 10px; border-radius:8px; background:rgba(40,25,65,.6); border:1px solid rgba(170,130,255,.15); max-width:85%; word-break:break-word; }
+  .chat-msg.me { align-self:flex-end; background:rgba(80,40,160,.6); border-color:rgba(170,130,255,.35); }
+  .chat-msg .who { font-size:9px; font-weight:900; color:#b9a8e8; margin-bottom:2px; }
+  .chat-msg.me .who { color:#d1b3ff; }
+  .chat-msg .body { color:#fff; font-weight:600; white-space:pre-wrap; }
+  .chat-msg.note-msg { background:rgba(60,45,10,.65); border-color:rgba(255,216,96,.4); }
+  .chat-msg.note-msg .body { color:#ffd860; }
+  .chat-row { display:flex; gap:6px; }
+  .chat-row input { flex:1; height:42px; padding:0 12px; background:rgba(0,0,0,.55); border:1px solid rgba(170,130,255,.4); border-radius:10px; color:#fff; font-size:13px; outline:none; font-family:inherit; }
+  .chat-row button { width:70px; height:42px; border-radius:10px; border:none; background:linear-gradient(135deg,#a855f7,#6366f1); color:#fff; font-weight:900; font-size:12px; cursor:pointer; font-family:inherit; }
+  .chat-hint { font-size:10px; color:#8a7cb0; margin-top:6px; }
+  .video-link-wrap { text-align:center; margin-top:10px; }
+  .video-link {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px; border-radius:12px;
+    background:linear-gradient(135deg,#ff0050 0%,#00f2ea 100%);
+    color:#fff; font-size:12px; font-weight:900; text-decoration:none;
+    box-shadow:0 8px 20px rgba(255,0,80,.3);
+    animation:vidPulse 1.6s infinite;
+  }
+  @keyframes vidPulse {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.04); }
+  }
+  .video-note { font-size:10px; color:#9a8bb8; margin-top:6px; }
+  .foot { text-align:center; margin-top:16px; font-size:10px; color:#6c5f92; }
+  .foot b { color:#b9a8e8; }
+
+  /* Logout button nổi */
+  .logout-float {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,100,100,.55);
+    background: rgba(60,15,15,.9);
+    color: #ff9494;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    z-index: 99999;
+    font-family: inherit;
+    box-shadow: 0 8px 22px rgba(239,68,68,.25);
+  }
+  .logout-float:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-title">24h perm vào acc</div>
+    <div class="hero-sub">ATUTECH · KEY / DEVICE LICENSE</div>
+  </div>
+
+  <div class="card" id="userCard">
+    <div class="brand-row">
+      <div class="brand-logo"><span class="sq">◆</span> ROBLOX</div>
+      <div class="pill">🛡 Atutech Access</div>
+    </div>
+    <div class="license-banner">
+      <div class="lb-icon">©</div>
+      <div>
+        <div class="lb-title">Key bản quyền cấp bởi Atutech</div>
+        <div class="lb-sub">Nhập key admin cấp · hoặc ID thiết bị được duyệt</div>
+      </div>
+    </div>
+    <div class="access-id">
+      <div class="label">🔒 Device</div>
+      <div class="id-box" id="deviceIdBox">ID: ...</div>
+    </div>
+    <h2 class="title">Sign in to Atutech</h2>
+    <div class="desc">
+      Nhập <b>key bản quyền</b> do Atutech cấp, hoặc nếu <b>ID thiết bị</b> đã được duyệt thì tự động vào.
+    </div>
+    <div class="key-wrap">
+      <input type="text" id="keyInput" placeholder="Nhập key Atutech / ADV-..." autocomplete="off" autocapitalize="off">
+    </div>
+    <button class="btn" id="verifyBtn">Verify &amp; Continue →</button>
+    <div class="err" id="keyErr"></div>
+
+    <div class="video-link-wrap">
+      <a class="video-link" href="https://vt.tiktok.com/ZStLtxS6d/" target="_blank" rel="noopener">
+        ▶ Xem video hướng dẫn TikTok
+      </a>
+      <div class="video-note">Link video: vt.tiktok.com/ZStLtxS6d</div>
+    </div>
+
+    <div id="licensePanel">
+      <div class="lp-row"><span class="lp-label">Cấp bởi</span><span class="lp-val ok">Atutech</span></div>
+      <div class="lp-row"><span class="lp-label">Key</span><span class="lp-val" id="lpKey">—</span></div>
+      <div class="lp-row"><span class="lp-label">Thiết bị</span><span class="lp-val" id="lpDevice">—</span></div>
+      <div class="lp-row"><span class="lp-label">Hết hạn</span><span class="lp-val warn" id="lpExpire">—</span></div>
+      <div class="lp-row"><span class="lp-label">Trạng thái</span><span class="lp-val ok" id="lpStatus">Đang hoạt động</span></div>
+      <button class="btn red small" id="btnResetLicense" style="margin-top:10px;">🗑 Xóa bản quyền khỏi thiết bị</button>
+    </div>
+  </div>
+
+  <div class="card" id="store">
+    <div class="store-header">
+      <h3>🎁 Gift Portal · Atutech</h3>
+      <p>Chọn trái hoặc gamepass → nhập tên người nhận → xác nhận</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="fruits">🍎 Trái Ác Quỷ</button>
+      <button class="tab" data-tab="passes">🎫 Game Pass</button>
+    </div>
+    <div class="grid" id="gridFruits"></div>
+    <div class="grid" id="gridPasses" style="display:none;"></div>
+  </div>
+
+  <div class="card" id="chatCard">
+    <div class="store-header" style="margin-bottom:8px;">
+      <h3>💬 Chat</h3>
+      <p>Gõ tin nhắn · gõ <b>/note &lt;nội dung&gt;</b> để tạo note hiển thị</p>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-row">
+      <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." autocomplete="off" autocapitalize="off">
+      <button id="chatSend">Gửi</button>
+    </div>
+    <div class="chat-hint">Lệnh: <b>/note nội dung</b> → hiện note trên màn hình</div>
+  </div>
+
+  <div class="card hidden" id="adminPanel">
+    <h2 class="title">🛠 Admin · Atutech</h2>
+    <div class="desc">Tạo key bản quyền, duyệt ID hoặc tạo mã duyệt cho máy khác.</div>
+    <div class="field">
+      <label>Thời hạn key</label>
+      <select id="keyDuration">
+        <option value="24">24 giờ</option>
+        <option value="168">7 ngày</option>
+        <option value="720">30 ngày</option>
+        <option value="0">Vĩnh viễn</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ghi chú</label>
+      <input type="text" id="keyNote" placeholder="Tên khách / gói" autocomplete="off">
+    </div>
+    <button class="btn green" id="btnGenKey">+ Tạo Key</button>
+    <div class="err" id="genErr"></div>
+
+    <div class="divider"></div>
+    <h2 class="title" style="font-size:15px;">📱 Duyệt Device ID (đa máy)</h2>
+    <div class="desc">Nhập Device ID của khách → tạo mã ADV-... gửi khách nhập vào ô key. Máy khách sẽ tự vào.</div>
+    <div class="field">
+      <label>Device ID khách</label>
+      <input type="text" id="deviceInput" placeholder="DEV-XXXXXXXXXXXX" autocomplete="off" autocapitalize="off">
+    </div>
+    <div class="row2">
+      <button class="btn gold" id="btnGenDevToken">🔑 Tạo mã ADV</button>
+      <button class="btn ghost" id="btnCopyDevToken">📋 Copy mã</button>
+    </div>
+    <div class="err" id="devErr"></div>
+    <div class="key-list" id="devTokenList" style="margin-top:10px;"></div>
+
+    <div class="divider"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 class="title" style="font-size:15px; margin:0;">📋 Key đã tạo (tham khảo)</h2>
+      <button class="btn red small" id="btnClearAllKeys" style="width:auto; padding:0 10px;">Xóa hết</button>
+    </div>
+    <div class="key-list" id="keyList"></div>
+
+    <div class="divider"></div>
+    <div class="field">
+      <label>Duyệt Device ID (chỉ cùng máy/origin)</label>
+      <input type="text" id="deviceLocalInput" placeholder="DEV-XXXXXX" autocomplete="off" autocapitalize="off">
+    </div>
+    <div class="row2">
+      <button class="btn gold" id="btnApproveDevice">✓ Duyệt ID</button>
+      <button class="btn red" id="btnRevokeDevice">✕ Thu hồi</button>
+    </div>
+    <div class="err" id="devLocalErr"></div>
+    <div class="key-list" id="deviceList" style="margin-top:10px;"></div>
+
+    <div class="divider"></div>
+    <button class="btn ghost small" id="btnAdminLogout">Thoát Admin</button>
+  </div>
+
+  <div id="giftModal" style="position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; z-index:9999; padding:16px;">
+    <div style="width:100%; max-width:380px; background:linear-gradient(180deg,#1a1226,#120b1e); border:1px solid rgba(170,130,255,.4); border-radius:16px; padding:18px 16px;">
+      <div style="display:flex; align-items:center; gap:8px; font-size:16px; font-weight:900; margin-bottom:6px;">🎁 Gift Portal</div>
+      <div style="font-size:11px; color:#a99cd0; margin-bottom:12px;">Nhập tên người nhận rồi xác nhận.</div>
+      <div style="display:flex; align-items:center; gap:10px; background:rgba(0,0,0,.4); border:1px solid rgba(170,130,255,.25); border-radius:10px; padding:8px; margin-bottom:12px;">
+        <img id="mPreviewImg" src="" alt="" style="width:44px; height:44px; object-fit:contain; border-radius:6px;">
+        <div>
+          <div id="mPreviewName" style="font-size:13px; font-weight:900;">—</div>
+          <div id="mPreviewPrice" style="font-size:10px; color:#ffd860; font-weight:800;">—</div>
+        </div>
+      </div>
+      <input type="text" id="recipientInput" placeholder="Tên người nhận..." style="width:100%; height:44px; padding:0 12px; background:rgba(0,0,0,.55); border:1px solid rgba(170,130,255,.45); border-radius:10px; color:#fff; font-size:14px; outline:none; margin-bottom:12px;">
+      <div style="display:flex; gap:8px;">
+        <button id="mCancel" style="flex:1; height:44px; border-radius:10px; border:1px solid rgba(170,130,255,.3); background:rgba(60,40,90,.7); color:#d1b3ff; font-weight:900; font-size:13px; cursor:pointer;">Hủy</button>
+        <button id="mConfirm" style="flex:1; height:44px; border-radius:10px; border:none; background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#2a1808; font-weight:900; font-size:13px; cursor:pointer;">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="noteBox">
+    <div class="nt-head">
+      <span>📝 NOTE</span>
+      <button id="noteClose" title="Đóng note">✕</button>
+    </div>
+    <div class="nt-body" id="noteBody">—</div>
+  </div>
+
+  <button id="logoutFloat" class="logout-float hidden">ĐĂNG XUẤT</button>
+
+  <div class="toast" id="toast"></div>
+  <div class="foot">Atutech · <b>@atutech1</b></div>
+
+<script src="atutech-key.js"></script>
+<script src="atutech-device.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const LS_LIC = "atu_lic_v1";
+  const LS_KEYS = "atu_admin_keys_v1";
+  const LS_DEVS = "atu_admin_devs_v1";
+  const LS_ADMIN = "atu_admin_sess_v1";
+  const LS_CHAT = "atu_chat_v1";
+  const LS_NOTE = "atu_note_v1";
+
+  const FRUITS = [
+    { name:"Dragon", price:"3.500.000 R$", img:"https://st.gamevui.vn/images/image/2025/01/21/cach-so-huu-trai-rong-trong-blox-fruits-300.jpg", badge:"HOT" },
+    { name:"Kitsune", price:"8.000.000 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaBQ1wtuP-Pb-2FmSHlQe_S-FZqcU2HSdaEg&s", badge:"NEW" },
+    { name:"Leopard", price:"5.000.000 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTAtgGQqYBOo47C1OcUPvCThVeq0b6mLAheQ&s" },
+    { name:"Dough", price:"2.800.000 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXTcCa23rhtUwQNohOcofDldIkB6eef4tiJrgwB2YJBA&s" },
+    { name:"Venom", price:"3.200.000 R$", img:"https://assets.empyreus.site/bloxfruits/fruits/Venom.png", badge:"HOT" }
+  ];
+  const PASSES = [
+    { name:"2x Money", price:"999 R$", img:"https://i.pinimg.com/236x/8e/56/40/8e564093a6bd1b7e2142384e7c8ee512.jpg" },
+    { name:"Fast Boats", price:"399 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdCxkXWl12ujvbKGKrxKgSqMCfGcNNKieeuXuTvs9_kQ&s=10" },
+    { name:"Fruit Notifier", price:"499 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg1eW00LJE63nVtU9WcxDHOUt9TTplt8SsGEKT6IRwoA&s" },
+    { name:"2x Mastery", price:"799 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-C0SlwH4ZC6y3punInADfld5n5wg2r77KaEoJeOpeCA&s=10" },
+    { name:"Lucky 5x", price:"899 R$", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQuZUnFVT71lT_adzVs7oy1ZwVy_6DGoKODtyaAjuAUQ&s" }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const toastEl = $("toast");
+  let toastTimer = null;
+  function toast(msg, err) {
+    toastEl.textContent = msg;
+    toastEl.className = "toast show" + (err ? " err" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.className = "toast" + (err ? " err" : ""); }, 2200);
+  }
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  const DEVICE_ID = (typeof AtutechDevice !== "undefined") ? AtutechDevice.getId() : "DEV-NO-JS";
+
+  function getUserLic() { return lsGet(LS_LIC, null); }
+  function saveUserLic(l) { lsSet(LS_LIC, l); }
+  function clearUserLic() { try { localStorage.removeItem(LS_LIC); } catch (e) {} }
+
+  function getDevs() { const a = lsGet(LS_DEVS, []); return Array.isArray(a) ? a : []; }
+  function saveDevs(a) { lsSet(LS_DEVS, a); }
+  function isDevApproved(id) {
+    const s = String(id || "").toUpperCase();
+    return getDevs().some(d => String(d.id).toUpperCase() === s && (!d.expire || Date.now() < d.expire));
+  }
+
+  function fmtDate(ts) {
+    if (!ts) return "Vĩnh viễn";
+    const d = new Date(ts), p = n => String(n).padStart(2, "0");
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+
+  function isUserLicValid(lic) {
+    if (!lic) return false;
+    if (lic.type === "key") {
+      if (typeof AtutechKey === "undefined") return false;
+      return AtutechKey.verifyKey(lic.key).valid;
+    }
+    if (lic.type === "device-token") {
+      if (typeof AtutechKey === "undefined") return false;
+      return AtutechKey.verifyDeviceToken(lic.token, DEVICE_ID).valid;
+    }
+    if (lic.type === "device") return isDevApproved(DEVICE_ID);
+    return false;
+  }
+
+  function showLogout() { $("logoutFloat").classList.remove("hidden"); }
+  function hideLogout() { $("logoutFloat").classList.add("hidden"); }
+
+  function showVerified(lic) {
+    $("userCard").classList.add("hidden");
+    $("adminPanel").classList.add("hidden");
+    $("store").classList.add("show");
+    $("chatCard").classList.add("show");
+    showLogout();
+    $("lpKey").textContent = lic.type === "device" ? "Device ID (đã duyệt)" : lic.type === "device-token" ? "Mã ADV · " + lic.token : lic.key;
+    $("lpDevice").textContent = DEVICE_ID;
+    let exp = lic.expire || 0;
+    if (lic.type === "key") {
+      const r = AtutechKey.verifyKey(lic.key);
+      if (r.valid) exp = r.expire || 0;
+    }
+    $("lpExpire").textContent = exp ? fmtDate(exp) : "Vĩnh viễn";
+    $("licensePanel").classList.add("show");
+  }
+
+  function showUserCard() {
+    $("store").classList.remove("show");
+    $("chatCard").classList.remove("show");
+    $("adminPanel").classList.add("hidden");
+    $("userCard").classList.remove("hidden");
+    $("licensePanel").classList.remove("show");
+    hideLogout();
+  }
+
+  function showAdmin() {
+    $("userCard").classList.add("hidden");
+    $("store").classList.remove("show");
+    $("chatCard").classList.remove("show");
+    $("adminPanel").classList.remove("hidden");
+    hideLogout();
+    renderAdminKeys();
+    renderAdminDevs();
+  }
+
+  function doLogout(silent) {
+    clearUserLic();
+    showUserCard();
+    hideLogout();
+    if (!silent) {
+      $("keyErr").textContent = "Đã đăng xuất.";
+      $("keyErr").className = "err";
+      toast("Đã đăng xuất");
+    }
+  }
+
+  $("logoutFloat").addEventListener("click", () => {
+    if (confirm("Đăng xuất khỏi thiết bị?")) doLogout(false);
+  });
+
+  function verifyKeyHandler() {
+    const raw = $("keyInput").value.trim();
+    $("keyErr").textContent = "";
+    $("keyErr").className = "err";
+    if (!raw) { $("keyErr").textContent = "Nhập key."; return; }
+    if (typeof AtutechKey === "undefined") { $("keyErr").textContent = "Thiếu atutech-key.js"; return; }
+
+    if (AtutechKey.isMasterKey(raw)) {
+      $("keyErr").textContent = "Đăng nhập Admin thành công.";
+      $("keyErr").className = "err ok";
+      try { sessionStorage.setItem(LS_ADMIN, "1"); } catch (e) {}
+      setTimeout(showAdmin, 250);
+      return;
+    }
+
+    if (/^ADV-/i.test(raw)) {
+      const r = AtutechKey.verifyDeviceToken(raw, DEVICE_ID);
+      if (!r.valid) {
+        $("keyErr").textContent = "Mã ADV không hợp lệ: " + r.reason;
+        return;
+      }
+      const lic = { type: "device-token", token: r.token, device: DEVICE_ID, start: Date.now() };
+      saveUserLic(lic);
+      $("keyErr").textContent = "Thiết bị được duyệt bằng mã ADV.";
+      $("keyErr").className = "err ok";
+      setTimeout(() => showVerified(lic), 250);
+      return;
+    }
+
+    const r = AtutechKey.verifyKey(raw);
+    if (!r.valid) { $("keyErr").textContent = "Key không hợp lệ: " + r.reason; return; }
+    const lic = { type: "key", key: r.key, device: DEVICE_ID, expire: r.expire || 0, start: Date.now() };
+    saveUserLic(lic);
+    $("keyErr").textContent = "Xác minh thành công!";
+    $("keyErr").className = "err ok";
+    setTimeout(() => showVerified(lic), 250);
+  }
+
+  $("verifyBtn").addEventListener("click", verifyKeyHandler);
+  $("keyInput").addEventListener("keydown", e => { if (e.key === "Enter") verifyKeyHandler(); });
+
+  $("btnResetLicense").addEventListener("click", () => {
+    clearUserLic();
+    showUserCard();
+    $("keyErr").textContent = "Đã xóa bản quyền.";
+    $("keyErr").className = "err";
+  });
+
+  // Auto logout khi key hết hạn
+  setInterval(() => {
+    const inStore = $("store").classList.contains("show") || $("chatCard").classList.contains("show");
+    if (!inStore) return;
+    const lic = getUserLic();
+    if (!lic) { doLogout(true); return; }
+    if (!isUserLicValid(lic)) {
+      doLogout(true);
+      $("keyErr").textContent = "Key đã hết hạn — vui lòng nhập lại key.";
+      $("keyErr").className = "err";
+      toast("Key hết hạn · tự động đăng xuất", true);
+    }
+  }, 1000);
+
+  // STORE
+  function renderGrid(container, list, type) {
+    container.innerHTML = "";
+    list.forEach(it => {
+      const d = document.createElement("div");
+      d.className = "item";
+      const img = document.createElement("img");
+      img.src = it.img; img.alt = it.name; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+      img.onerror = () => { img.style.visibility = "hidden"; };
+      d.appendChild(img);
+      if (it.badge) { const b = document.createElement("div"); b.className = "item-badge"; b.textContent = it.badge; d.appendChild(b); }
+      const n = document.createElement("div"); n.className = "item-name"; n.textContent = it.name; d.appendChild(n);
+      const p = document.createElement("div"); p.className = "item-price"; p.textContent = it.price; d.appendChild(p);
+      d.addEventListener("click", () => openGift(it, type));
+      container.appendChild(d);
+    });
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    const w = t.dataset.tab;
+    $("gridFruits").style.display = w === "fruits" ? "grid" : "none";
+    $("gridPasses").style.display = w === "passes" ? "grid" : "none";
+  }));
+
+  const giftModal = $("giftModal"), recipient = $("recipientInput");
+  let currentItem = null;
+  function openGift(it, type) {
+    currentItem = { it, type };
+    const p = $("mPreviewImg"); p.src = it.img; p.referrerPolicy = "no-referrer";
+    $("mPreviewName").textContent = it.name + " · " + (type === "fruits" ? "Trái Ác Quỷ" : "Game Pass");
+    $("mPreviewPrice").textContent = it.price;
+    recipient.value = "";
+    giftModal.style.display = "flex";
+    setTimeout(() => recipient.focus(), 100);
+  }
+  $("mCancel").addEventListener("click", () => { giftModal.style.display = "none"; currentItem = null; });
+  giftModal.addEventListener("click", e => { if (e.target === giftModal) { giftModal.style.display = "none"; currentItem = null; } });
+  $("mConfirm").addEventListener("click", () => {
+    const n = recipient.value.trim();
+    if (!n) { toast("Nhập tên người nhận!", true); recipient.focus(); return; }
+    if (!currentItem) return;
+    toast("Đã gift " + currentItem.it.name + " cho " + n);
+    giftModal.style.display = "none";
+    currentItem = null;
+  });
+  recipient.addEventListener("keydown", e => { if (e.key === "Enter") $("mConfirm").click(); });
+
+  // CHAT + NOTE
+  const chatBox = $("chatBox");
+  const chatInput = $("chatInput");
+  const noteBox = $("noteBox");
+  const noteBody = $("noteBody");
+
+  function loadChat() { const a = lsGet(LS_CHAT, []); return Array.isArray(a) ? a : []; }
+  function saveChat(a) { lsSet(LS_CHAT, a.slice(-200)); }
+
+  function fmtTime(ts) {
+    const d = new Date(ts || Date.now()), p = n => String(n).padStart(2, "0");
+    return p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function renderChat() {
+    const arr = loadChat();
+    chatBox.innerHTML = "";
+    arr.forEach(m => {
+      const div = document.createElement("div");
+      div.className = "chat-msg" + (m.me ? " me" : "") + (m.note ? " note-msg" : "");
+      const who = document.createElement("div");
+      who.className = "who";
+      who.textContent = (m.note ? "📝 " : "") + (m.me ? "Bạn" : "Khách") + " · " + fmtTime(m.time);
+      const body = document.createElement("div");
+      body.className = "body";
+      body.textContent = m.text;
+      div.appendChild(who);
+      div.appendChild(body);
+      chatBox.appendChild(div);
+    });
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function showNote(text) {
+    noteBody.textContent = text;
+    noteBox.classList.add("show");
+    lsSet(LS_NOTE, { text, time: Date.now() });
+  }
+  function hideNote() {
+    noteBox.classList.remove("show");
+    try { localStorage.removeItem(LS_NOTE); } catch (e) {}
+  }
+  $("noteClose").addEventListener("click", hideNote);
+
+  function sendChat() {
+    const raw = chatInput.value.trim();
+    if (!raw) return;
+    chatInput.value = "";
+    const arr = loadChat();
+
+    if (/^\/note\s+/i.test(raw)) {
+      const noteText = raw.replace(/^\/note\s+/i, "").trim();
+      if (!noteText) { toast("Nội dung note trống", true); return; }
+      arr.push({ me: true, note: true, text: noteText, time: Date.now() });
+      saveChat(arr);
+      renderChat();
+      showNote(noteText);
+      toast("Đã tạo note");
+      return;
+    }
+    arr.push({ me: true, note: false, text: raw, time: Date.now() });
+    saveChat(arr);
+    renderChat();
+  }
+  $("chatSend").addEventListener("click", sendChat);
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+  window.addEventListener("storage", e => {
+    if (e.key === LS_NOTE) {
+      if (e.newValue) {
+        try { const d = JSON.parse(e.newValue); if (d && d.text) showNote(d.text); } catch (err) {}
+      } else {
+        noteBox.classList.remove("show");
+      }
+    }
+    if (e.key === LS_CHAT) renderChat();
+  });
+
+  // ADMIN
+  function renderAdminKeys() {
+    const arr = lsGet(LS_KEYS, []).slice().sort((a, b) => b.created - a.created);
+    const list = $("keyList"); list.innerHTML = "";
+    if (!arr.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Chưa có key."; list.appendChild(e); return; }
+    arr.forEach(k => {
+      const it = document.createElement("div"); it.className = "key-item";
+      const keyEl = document.createElement("div"); keyEl.className = "ki-key"; keyEl.textContent = k.key; it.appendChild(keyEl);
+      const meta = document.createElement("div"); meta.className = "ki-meta";
+      meta.textContent = (k.note ? "Ghi chú: " + k.note + " · " : "") + "Tạo: " + fmtDate(k.created) + (k.expire ? " · Hạn: " + fmtDate(k.expire) : " · Vĩnh viễn");
+      it.appendChild(meta);
+      const ac = document.createElement("div"); ac.className = "ki-actions";
+      const cp = document.createElement("button"); cp.className = "ki-btn copy"; cp.textContent = "Copy";
+      cp.addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(k.key); toast("Đã copy key"); });
+      ac.appendChild(cp);
+      const dl = document.createElement("button"); dl.className = "ki-btn del"; dl.textContent = "Xóa";
+      dl.addEventListener("click", () => {
+        const rest = lsGet(LS_KEYS, []).filter(x => x.id !== k.id);
+        lsSet(LS_KEYS, rest); renderAdminKeys();
+      });
+      ac.appendChild(dl);
+      it.appendChild(ac);
+      list.appendChild(it);
+    });
+  }
+  function renderAdminDevs() {
+    const arr = getDevs().slice().sort((a, b) => (b.added || 0) - (a.added || 0));
+    const list = $("deviceList"); list.innerHTML = "";
+    if (!arr.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Chưa duyệt ID nào."; list.appendChild(e); return; }
+    arr.forEach(d => {
+      const it = document.createElement("div"); it.className = "key-item";
+      const el = document.createElement("div"); el.className = "ki-key"; el.textContent = d.id; it.appendChild(el);
+      const ac = document.createElement("div"); ac.className = "ki-actions";
+      const dl = document.createElement("button"); dl.className = "ki-btn del"; dl.textContent = "Thu hồi";
+      dl.addEventListener("click", () => {
+        saveDevs(getDevs().filter(x => String(x.id).toUpperCase() !== String(d.id).toUpperCase()));
+        renderAdminDevs();
+        toast("Đã thu hồi " + d.id);
+      });
+      ac.appendChild(dl);
+      it.appendChild(ac);
+      list.appendChild(it);
+    });
+  }
+
+  $("btnGenKey").addEventListener("click", () => {
+    if (typeof AtutechKey === "undefined") { $("genErr").textContent = "Thiếu atutech-key.js"; return; }
+    const duration = parseInt($("keyDuration").value, 10) || 0;
+    const note = $("keyNote").value.trim();
+    const key = AtutechKey.generateKey(duration);
+    const now = Date.now();
+    const arr = lsGet(LS_KEYS, []);
+    arr.push({ id: "k_" + now + "_" + Math.random().toString(36).slice(2, 8), key, created: now, expire: duration > 0 ? now + duration * 3600000 : 0, note });
+    lsSet(LS_KEYS, arr);
+    renderAdminKeys();
+    $("keyNote").value = "";
+    $("genErr").textContent = "Đã tạo: " + key;
+    $("genErr").className = "err ok";
+    toast("Tạo key " + key);
+  });
+
+  $("btnClearAllKeys").addEventListener("click", () => { if (confirm("Xóa hết key đã lưu?")) { lsSet(LS_KEYS, []); renderAdminKeys(); } });
+
+  let lastDevToken = "";
+  $("btnGenDevToken").addEventListener("click", () => {
+    if (typeof AtutechKey === "undefined") { $("devErr").textContent = "Thiếu atutech-key.js"; $("devErr").className = "err"; return; }
+    const id = $("deviceInput").value.trim().toUpperCase();
+    if (!id) { $("devErr").textContent = "Nhập Device ID khách."; $("devErr").className = "err"; return; }
+    const token = AtutechKey.generateDeviceToken(id);
+    if (!token) { $("devErr").textContent = "Không tạo được mã."; $("devErr").className = "err"; return; }
+    lastDevToken = token;
+    $("devErr").textContent = "Mã ADV: " + token;
+    $("devErr").className = "err ok";
+    $("deviceInput").value = "";
+    const list = $("devTokenList");
+    const it = document.createElement("div"); it.className = "key-item";
+    const keyEl = document.createElement("div"); keyEl.className = "ki-key"; keyEl.textContent = token; it.appendChild(keyEl);
+    const meta = document.createElement("div"); meta.className = "ki-meta";
+    meta.textContent = "Cho ID: " + id + " · Tạo lúc " + fmtDate(Date.now());
+    it.appendChild(meta);
+    const ac = document.createElement("div"); ac.className = "ki-actions";
+    const cp = document.createElement("button"); cp.className = "ki-btn copy"; cp.textContent = "Copy mã";
+    cp.addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(token); toast("Đã copy mã ADV"); });
+    ac.appendChild(cp);
+    it.appendChild(ac);
+    list.insertBefore(it, list.firstChild);
+    toast("Đã tạo mã ADV");
+  });
+
+  $("btnCopyDevToken").addEventListener("click", () => {
+    if (!lastDevToken) { $("devErr").textContent = "Chưa tạo mã nào."; $("devErr").className = "err"; return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(lastDevToken);
+    toast("Đã copy mã ADV");
+  });
+
+  $("btnApproveDevice").addEventListener("click", () => {
+    const id = $("deviceLocalInput").value.trim().toUpperCase();
+    if (!id) { $("devLocalErr").textContent = "Nhập ID."; $("devLocalErr").className = "err"; return; }
+    if (isDevApproved(id)) { $("devLocalErr").textContent = "Đã duyệt rồi."; $("devLocalErr").className = "err"; return; }
+    const arr = getDevs(); arr.push({ id, added: Date.now(), expire: 0 });
+    saveDevs(arr); renderAdminDevs();
+    $("devLocalErr").textContent = "Đã duyệt " + id; $("devLocalErr").className = "err ok";
+    $("deviceLocalInput").value = "";
+  });
+  $("btnRevokeDevice").addEventListener("click", () => {
+    const id = $("deviceLocalInput").value.trim().toUpperCase();
+    if (!id) { $("devLocalErr").textContent = "Nhập ID."; $("devLocalErr").className = "err"; return; }
+    saveDevs(getDevs().filter(x => String(x.id).toUpperCase() !== id));
+    renderAdminDevs();
+    $("devLocalErr").textContent = "Đã thu hồi " + id; $("devLocalErr").className = "err ok";
+    $("deviceLocalInput").value = "";
+  });
+
+  $("btnAdminLogout").addEventListener("click", () => {
+    try { sessionStorage.removeItem(LS_ADMIN); } catch (e) {}
+    showUserCard();
+  });
+
+  // BOOT
+  $("deviceIdBox").textContent = "ID: " + DEVICE_ID;
+  renderGrid($("gridFruits"), FRUITS, "fruits");
+  renderGrid($("gridPasses"), PASSES, "passes");
+  renderChat();
+
+  const savedNote = lsGet(LS_NOTE, null);
+  if (savedNote && savedNote.text) showNote(savedNote.text);
+
+  try {
+    const sp = new URLSearchParams(location.search);
+    const k = sp.get("k");
+    if (k) $("keyInput").value = k;
+  } catch (e) {}
+
+  try {
+    if (sessionStorage.getItem(LS_ADMIN) === "1") { showAdmin(); return; }
+  } catch (e) {}
+
+  const lic = getUserLic();
+  if (isUserLicValid(lic)) { showVerified(lic); return; }
+
+  if (isDevApproved(DEVICE_ID)) {
+    const auto = { type: "device", device: DEVICE_ID, start: Date.now() };
+    saveUserLic(auto);
+    showVerified(auto);
+    return;
+  }
+})();
+</script>
+</body>
+</html>
